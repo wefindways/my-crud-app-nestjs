@@ -5,8 +5,16 @@ import type {
   FindItemsParams,
   IItemsRepository,
   ItemRecord,
+  ItemSortOrder,
   UpdateItemInput,
 } from './items.repository.interface';
+
+const SORT_COMPARATORS: Record<
+  ItemSortOrder,
+  (a: ItemRecord, b: ItemRecord) => number
+> = {
+  newest: (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
+};
 
 export class InMemoryItemsRepository implements IItemsRepository {
   private readonly store = new Map<string, ItemRecord>();
@@ -22,11 +30,7 @@ export class InMemoryItemsRepository implements IItemsRepository {
       filter.status ? item.status === filter.status : true,
     );
 
-    filtered.sort((a, b) =>
-      sortBy === 'newest'
-        ? b.createdAt.getTime() - a.createdAt.getTime()
-        : a.createdAt.getTime() - b.createdAt.getTime(),
-    );
+    filtered.sort(SORT_COMPARATORS[sortBy]);
 
     return Promise.resolve({
       items: filtered.slice(offset, offset + limit),

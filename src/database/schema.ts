@@ -1,4 +1,3 @@
-import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import { pgEnum, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
 
 export const ITEM_STATUSES = ['pending', 'in_progress', 'completed'] as const;
@@ -14,6 +13,3 @@ export const items = pgTable('items', {
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });
-
-export type Item = InferSelectModel<typeof items>;
-export type NewItem = InferInsertModel<typeof items>;

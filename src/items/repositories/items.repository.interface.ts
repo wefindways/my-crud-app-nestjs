@@ -2,7 +2,7 @@ import type { ItemStatus } from '../../database/schema';
 
 export const ITEMS_REPOSITORY = Symbol('ITEMS_REPOSITORY');
 
-export type ItemSortOrder = 'newest' | 'oldest';
+export type ItemSortOrder = 'newest';
 
 export interface ItemRecord {
   id: string;
