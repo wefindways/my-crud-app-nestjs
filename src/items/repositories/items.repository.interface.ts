@@ -43,7 +43,6 @@ export interface UpdateItemInput {
 
 export interface IItemsRepository {
   findPaginated(params: FindItemsParams): Promise<FindItemsPage>;
-  findById(id: string): Promise<ItemRecord | null>;
   create(data: CreateItemInput): Promise<ItemRecord>;
   update(id: string, data: UpdateItemInput): Promise<ItemRecord | null>;
   delete(id: string): Promise<boolean>;

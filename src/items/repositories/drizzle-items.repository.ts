@@ -42,16 +42,6 @@ export class DrizzleItemsRepository implements IItemsRepository {
     };
   }
 
-  async findById(id: string): Promise<ItemRecord | null> {
-    const [item] = await this.drizzle.db
-      .select()
-      .from(items)
-      .where(eq(items.id, id))
-      .limit(1);
-
-    return item ?? null;
-  }
-
   async create(data: CreateItemInput): Promise<ItemRecord> {
     const [created] = await this.drizzle.db
       .insert(items)

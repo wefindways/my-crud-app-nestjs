@@ -34,10 +34,6 @@ export class InMemoryItemsRepository implements IItemsRepository {
     });
   }
 
-  findById(id: string): Promise<ItemRecord | null> {
-    return Promise.resolve(this.store.get(id) ?? null);
-  }
-
   create(data: CreateItemInput): Promise<ItemRecord> {
     const nowMs = Math.max(Date.now(), this.lastTimestamp + 1);
     this.lastTimestamp = nowMs;
